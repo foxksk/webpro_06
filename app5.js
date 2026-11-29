@@ -54,6 +54,13 @@ app.get("/keiyo_add", (req, res) => {
   res.render('db2', {data:station});
 });
 
+app.get("/keiyo2/delete_confirm/:number", (req, res) => {
+
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_delete', {id: number, data: detail} );
+});
+
 // Delete
 app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
