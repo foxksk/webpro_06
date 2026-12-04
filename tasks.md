@@ -11,11 +11,13 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 - [ ] 開発者向けドキュメントの作業
   - [x] 対象とするシステムの決定 :thinking:
   - [ ] データ構造の決定 :thinking:
+  - [ ] データ構造の作成 :computer::muscle::muscle::muscle:
   - [ ] ページ構造の検討 :thinking:
   - [ ] ページ遷移の検討 :thinking:
   - [ ] HTTPメソッドとリソース名の決定
   - [ ] ページ遷移図の作成 :writing_hand:
   - [ ] ページ構造の決定
+  - [ ] ページ構造の作成 :punch::muscle::muscle::muscle:
   - [ ] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
