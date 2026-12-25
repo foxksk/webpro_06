@@ -15,7 +15,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [ ] ページ構造の検討 :thinking:
   - [ ] ページ遷移の検討 :thinking:
   - [ ] HTTPメソッドとリソース名の決定
-  - [ ] ページ遷移図の作成 :writing_hand:
+  - [x] ページ遷移図の作成 :writing_hand:
   - [ ] ページ構造の決定
   - [ ] ページ構造の作成 :punch::muscle::muscle::muscle:
   - [ ] ドキュメントの構成の検討 :thinking:
