@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ブルーアーカイブ</title>
+</head>
+<body>
+  <h2>ブルーアーカイブの生徒目録</h2>
+  <table>
+    <tr><th>生徒ID</th><th>生徒の名前</th><th>在学する学校</th><th>学年</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/bluearchive/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.school %></td>
+        <td><%= row.grade %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/bluearchive/create">追加</a>
+</body>
+</html>
