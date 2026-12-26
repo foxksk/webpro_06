@@ -22,6 +22,9 @@ let ramen = [
     {id:1, name:"横浜家系ラーメン 吟家 旭店", rate:4.5, favorite:"醤油", address:"千葉県旭市ニ5886-10"}
 ];
 
+app.get("/", (req, res) => {
+  res.render('index');
+});
 
 app.get("/bluearchive", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
