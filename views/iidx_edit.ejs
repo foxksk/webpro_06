@@ -2,41 +2,55 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %></title>
+  <title><%= data.song %></title>
 </head>
 <body>
-  <h2><%= data.name %>の編集</h2>
+  <h2><%= data.song %>の編集</h2>
   <form action="/iidx/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>生徒の名前</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
-      <tr><td>在学する学校</td><td><input type="text" name="school" value="<%= data.school %>"></td></tr>
-      <tr><td>学年</td><td><input type="text" name="grade" value="<%= data.grade %>"></td></tr>
+      <tr><td>曲名</td><td><input type="text" name="song" value="<%= data.song %>"></td></tr>
     </table>
-      <p>攻撃属性：</p>
-        <input type="radio" name="attack" id="attack1" value="爆発" required>
-        <label for="attack1">爆発</label><br>
-        <input type="radio" name="attack" id="attack2" value="貫通">
-        <label for="attack2">貫通</label><br>
-        <input type="radio" name="attack" id="attack3" value="分解">
-        <label for="attack3">分解</label><br>
-        <input type="radio" name="attack" id="attack4" value="神秘">
-        <label for="attack4">神秘</label><br>
-        <input type="radio" name="attack" id="attack5" value="振動">
-        <label for="attack5">振動</label><br>
-        <p>防御属性：</p>
-        <input type="radio" name="defence" id="defence1" value="軽装備" required>
-        <label for="defence1">軽装備</label><br>
-        <input type="radio" name="defence" id="defence2" value="重装甲">
-        <label for="defence2">重装甲</label><br>
-        <input type="radio" name="defence" id="defence3" value="複合装甲">
-        <label for="defence3">複合装甲</label><br>
-        <input type="radio" name="defence" id="defence4" value="特殊装甲">
-        <label for="defence4">特殊装甲</label><br>
-        <input type="radio" name="defence" id="defence5" value="弾力装甲">
-        <label for="defence5">弾力装甲</label><br>
+        <p>譜面の難易度名：</p>
+        <input type="radio" name="difficulty" id="difficulty1" value="HYPER" required <% if (data.difficulty === "HYPER") { %>checked<% } %>>
+        <label for="difficulty1">HYPER</label><br>
+        <input type="radio" name="difficulty" id="difficulty2" value="ANOTHER" <% if (data.difficulty === "ANOTHER") { %>checked<% } %>>
+        <label for="difficulty2">ANOTHER</label><br>
+        <input type="radio" name="difficulty" id="difficulty3" value="LEGGENDARIA" <% if (data.difficulty === "LEGGENDARIA") { %>checked<% } %>>
+        <label for="difficulty3">LEGGENDARIA</label><br>
+        <p>一番高いノーツレーダー：</p>
+        <input type="radio" name="radar1st" id="radar1st1" value="NOTES" required <% if (data.radar1st === "NOTES") { %>checked<% } %>>
+        <label for="radar1st1">NOTES</label><br>
+        <input type="radio" name="radar1st" id="radar1st2" value="CHORD" required <% if (data.radar1st === "CHORD") { %>checked<% } %>>
+        <label for="radar1st2">CHORD</label><br>
+        <input type="radio" name="radar1st" id="radar1st3" value="PEAK" required <% if (data.radar1st === "PEAK") { %>checked<% } %>>
+        <label for="radar1st3">PEAK</label><br>
+        <input type="radio" name="radar1st" id="radar1st4" value="CHARGE" required <% if (data.radar1st === "CHARGE") { %>checked<% } %>>
+        <label for="radar1st4">CHARGE</label><br>
+        <input type="radio" name="radar1st" id="radar1st5" value="SCRATCH" required <% if (data.radar1st === "SCRATCH") { %>checked<% } %>>
+        <label for="radar1st5">SCRATCH</label><br>
+        <input type="radio" name="radar1st" id="radar1st6" value="SOF-LAN" required <% if (data.radar1st === "SOF-LAN") { %>checked<% } %>>
+        <label for="radar1st6">SOF-LAN</label><br>
+        <p>二番目に高いノーツレーダー：</p>
+        <input type="radio" name="radar2nd" id="radar2nd1" value="NOTES" required <% if (data.radar2nd === "NOTES") { %>checked<% } %>>
+        <label for="radar2nd1">NOTES</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd2" value="CHORD" required <% if (data.radar2nd === "CHORD") { %>checked<% } %>>
+        <label for="radar2nd2">CHORD</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd3" value="PEAK" required <% if (data.radar2nd === "PEAK") { %>checked<% } %>>
+        <label for="radar2nd3">PEAK</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd4" value="CHARGE" required <% if (data.radar2nd === "CHARGE") { %>checked<% } %>>
+        <label for="radar2nd4">CHARGE</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd5" value="SCRATCH" required <% if (data.radar2nd === "SCRATCH") { %>checked<% } %>>
+        <label for="radar2nd5">SCRATCH</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd6" value="SOF-LAN" required <% if (data.radar2nd === "SOF-LAN") { %>checked<% } %>>
+        <label for="radar2nd6">SOF-LAN</label><br>
+    <table>
+      <tr><td>総ノーツ数</td><td><input type="text" name="notes" value="<%= data.notes %>"></td></tr>
+      <tr><td>最大BPM</td><td><input type="text" name="maxbpm" value="<%= data.maxbpm %>"></td></tr>
+      <tr><td>最小BPM</td><td><input type="text" name="minbpm" value="<%= data.minbpm %>"></td></tr>
+    </table>
     <input type="submit" value="登録">
   </form>
-  <a href="/iidx/">生徒一覧に戻る</a>
+  <a href="/iidx/">一覧に戻る</a>
 </body>
 </html>

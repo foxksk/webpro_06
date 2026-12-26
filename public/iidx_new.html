@@ -6,34 +6,47 @@
 </head>
 <body>
     <form action="/iidx" method="POST">
-        <label for="name">生徒の名前：</label>
-        <input type="text" name="name" required><br>
-        <label for="school">在学する学校：</label>
-        <input type="text" name="school" required><br>
-        <label for="grade">学年：</label>
-        <input type="text" name="grade" required><br>
-        <p>攻撃属性：</p>
-        <input type="radio" name="attack" id="attack1" value="爆発" required>
-        <label for="attack1">爆発</label><br>
-        <input type="radio" name="attack" id="attack2" value="貫通">
-        <label for="attack2">貫通</label><br>
-        <input type="radio" name="attack" id="attack3" value="分解">
-        <label for="attack3">分解</label><br>
-        <input type="radio" name="attack" id="attack4" value="神秘">
-        <label for="attack4">神秘</label><br>
-        <input type="radio" name="attack" id="attack5" value="振動">
-        <label for="attack5">振動</label><br>
-        <p>防御属性：</p>
-        <input type="radio" name="defence" id="defence1" value="軽装備" required>
-        <label for="defence1">軽装備</label><br>
-        <input type="radio" name="defence" id="defence2" value="重装甲">
-        <label for="defence2">重装甲</label><br>
-        <input type="radio" name="defence" id="defence3" value="複合装甲">
-        <label for="defence3">複合装甲</label><br>
-        <input type="radio" name="defence" id="defence4" value="特殊装甲">
-        <label for="defence4">特殊装甲</label><br>
-        <input type="radio" name="defence" id="defence5" value="弾力装甲">
-        <label for="defence5">弾力装甲</label><br>
+        <label for="song">曲名：</label>
+        <input type="text" name="song" required><br>
+        <p>譜面の難易度名：</p>
+        <input type="radio" name="difficulty" id="difficulty1" value="HYPER" required>
+        <label for="difficulty1">HYPER</label><br>
+        <input type="radio" name="difficulty" id="difficulty2" value="ANOTHER">
+        <label for="difficulty2">ANOTHER</label><br>
+        <input type="radio" name="difficulty" id="difficulty3" value="LEGGENDARIA">
+        <label for="difficulty3">LEGGENDARIA</label><br>
+        <p>一番高いノーツレーダー：</p>
+        <input type="radio" name="radar1st" id="radar1st1" value="NOTES" required>
+        <label for="radar1st1">NOTES</label><br>
+        <input type="radio" name="radar1st" id="radar1st2" value="CHORD" required>
+        <label for="radar1st2">CHORD</label><br>
+        <input type="radio" name="radar1st" id="radar1st3" value="PEAK" required>
+        <label for="radar1st3">PEAK</label><br>
+        <input type="radio" name="radar1st" id="radar1st4" value="CHARGE" required>
+        <label for="radar1st4">CHARGE</label><br>
+        <input type="radio" name="radar1st" id="radar1st5" value="SCRATCH" required>
+        <label for="radar1st5">SCRATCH</label><br>
+        <input type="radio" name="radar1st" id="radar1st6" value="SOF-LAN" required>
+        <label for="radar1st6">SOF-LAN</label><br>
+        <p>二番目に高いノーツレーダー：</p>
+        <input type="radio" name="radar2nd" id="radar2nd1" value="NOTES" required>
+        <label for="radar2nd1">NOTES</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd2" value="CHORD" required>
+        <label for="radar2nd2">CHORD</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd3" value="PEAK" required>
+        <label for="radar2nd3">PEAK</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd4" value="CHARGE" required>
+        <label for="radar2nd4">CHARGE</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd5" value="SCRATCH" required>
+        <label for="radar2nd5">SCRATCH</label><br>
+        <input type="radio" name="radar2nd" id="radar2nd6" value="SOF-LAN" required>
+        <label for="radar2nd6">SOF-LAN</label><br>
+        <label for="notes">総ノーツ数：</label>
+        <input type="text" name="notes" required><br>
+        <label for="maxbpm">最大BPM：</label>
+        <input type="text" name="maxbpm" required><br>
+        <label for="minbpm">最小BPM：</label>
+        <input type="text" name="minbpm" required><br>
         <input type="submit" value="登録">
 
         
