@@ -2,18 +2,18 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>ブルーアーカイブ</title>
+  <title>IIDX</title>
 </head>
 <body>
-  <h2>ブルーアーカイブの生徒目録</h2>
+  <h2>IIDXのハード地力S+曲まとめ</h2>
   <table>
-    <tr><th>生徒ID</th><th>生徒の名前</th><th>在学する学校</th><th>学年</th></tr>
+    <tr><th>曲ID</th><th>曲名</th><th>譜面の難易度名</th><th>一番高いノーツレーダー</th></tr>
       <% let number = 0 %>
       <% for( let row of data ) { %>
         <tr><td><%= row.id %></td>
-        <td><a href="/iidx/<%= number %>"><%= row.name %></a></td>
-        <td><%= row.school %></td>
-        <td><%= row.grade %></td></tr>
+        <td><a href="/iidx/<%= number %>"><%= row.song %></a></td>
+        <td><%= row.difficulty %></td>
+        <td><%= row.radar1st %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>

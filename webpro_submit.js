@@ -143,7 +143,7 @@ app.post("/iidx", (req, res) => {
   const notes = Number(req.body.notes);
   const maxbpm = Number(req.body.maxbpm);
   const minbpm = Number(req.body.minbpm);
-  iidx.push( { id: id, name: name, school: school, grade: grade, attack: attack, defence: defence } );
+  iidx.push( { id: id, song: song, difficulty: difficulty, radar1st: radar1st, radar2nd: radar2nd, notes: notes, maxbpm: maxbpm, minbpm: minbpm } );
   console.log( iidx );
   res.redirect('/iidx' );
 });
@@ -160,11 +160,13 @@ app.get("/iidx/edit/:number", (req, res) => {
 app.post("/iidx/update/:number", (req, res) => {
   // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  iidx[req.params.number].name = req.body.name;
-  iidx[req.params.number].school = req.body.school;
-  iidx[req.params.number].grade = req.body.grade;
-  iidx[req.params.number].attack = req.body.attack;
-  iidx[req.params.number].defence = req.body.defence;
+  iidx[req.params.number].song = req.body.song;
+  iidx[req.params.number].difficulty = req.body.difficulty;
+  iidx[req.params.number].radar1st = req.body.radar1st;
+  iidx[req.params.number].radar2nd = req.body.radar2nd;
+  iidx[req.params.number].notes = Number(req.body.notes);
+  iidx[req.params.number].maxbpm = Number(req.body.maxbpm);
+  iidx[req.params.number].minbpm = Number(req.body.minbpm);
   console.log( iidx );
   res.redirect('/iidx' );
 });

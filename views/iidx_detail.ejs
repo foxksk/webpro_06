@@ -2,18 +2,20 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title><%= data.name%></title>
+    <title><%= data.song%></title>
 </head>
 <body>
-    <h2><%= data.name%>の詳細</h2>
+    <h2><%= data.song%>の詳細</h2>
     <table>
         <tr><th>項目</th><th>データ</th></tr>
-        <tr><td>生徒ID</td><td><%= data.id%></td></tr>
-        <tr><td>生徒の名前</td><td><%= data.name%></td></tr>
-        <tr><td>在学する学校</td><td><%= data.school%></td></tr>
-        <tr><td>学年</td><td><%= data.grade%></td></tr>
-        <tr><td>攻撃属性</td><td><%= data.attack%></td></tr>
-        <tr><td>防御属性</td><td><%= data.defence%></td></tr>
+        <tr><td>曲ID</td><td><%= data.id%></td></tr>
+        <tr><td>曲名</td><td><%= data.song%></td></tr>
+        <tr><td>譜面の難易度名</td><td><%= data.difficulty%></td></tr>
+        <tr><td>一番高いノーツレーダー</td><td><%= data.radar1st%></td></tr>
+        <tr><td>二番目に高いノーツレーダー</td><td><%= data.radar2nd%></td></tr>
+        <tr><td>総ノーツ数</td><td><%= data.notes%></td></tr>
+        <tr><td>最大BPM</td><td><%= data.maxbpm%></td></tr>
+        <tr><td>最小BPM</td><td><%= data.minbpm%></td></tr>
     </table>
     <a href="/iidx/edit/<%= id %>">編集</a>
     <a href="/iidx/delete_confirm/<%= id %>">削除</a>
