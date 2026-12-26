@@ -17,12 +17,12 @@ minbpm | 数値 | 最小BPM |
 
 補足:
 
-譜面の難易度名では，IIDXのlevel12で存在する難易度名の，HYPER，ANOTHER，LEGGENDARIAの3種類を選択する．
+譜面の難易度名では，IIDXのlevel12で存在する難易度名の，HYPER，ANOTHER，LEGGENDARIAの3種類を選択します．
 
 ノーツレーダーでは，NOTES，CHORD，PEAK，
-CHARGE，SCRATCH，SOF-LANの6種類を選択する．
+CHARGE，SCRATCH，SOF-LANの6種類を選択します．
 
-BPM変化のない曲については，最大BPMと最小BPMに同じ値を用いる．
+BPM変化のない曲については，最大BPMと最小BPMに同じ値を用います．
 
 ## ページ遷移
 
