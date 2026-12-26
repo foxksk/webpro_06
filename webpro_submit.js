@@ -95,4 +95,78 @@ app.post("/bluearchive/update/:number", (req, res) => {
   res.redirect('/bluearchive' );
 });
 
+app.get("/iidx", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('iidx', {data: iidx} );
+});
+
+app.get("/iidx/create", (req, res) => {
+  res.redirect('/public/iidx_new.html');
+});
+
+app.get("/iidx/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = iidx[ number ];
+  res.render('iidx_detail', {id: number, data: detail} );
+});
+
+app.get("/iidx/delete_confirm/:number", (req, res) => {
+
+  const number = req.params.number;
+  const detail = iidx[ number ];
+  res.render('iidx_delete', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/iidx/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  iidx.splice( req.params.number, 1 );
+  res.redirect('/iidx' );
+});
+
+app.post("/iidx", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  let id;
+  if(iidx.length === 0){
+    id = 1;
+  }
+  else{
+    id = iidx[iidx.length - 1].id + 1;
+  }
+  const song = req.body.song;
+  const difficulty = req.body.difficulty;
+  const radar1st = req.body.radar1st;
+  const radar2nd = req.body.radar2nd;
+  const notes = Number(req.body.notes);
+  const maxbpm = Number(req.body.maxbpm);
+  const minbpm = Number(req.body.minbpm);
+  iidx.push( { id: id, name: name, school: school, grade: grade, attack: attack, defence: defence } );
+  console.log( iidx );
+  res.redirect('/iidx' );
+});
+
+// Edit
+app.get("/iidx/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = iidx[ number ];
+  res.render('iidx_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/iidx/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  iidx[req.params.number].name = req.body.name;
+  iidx[req.params.number].school = req.body.school;
+  iidx[req.params.number].grade = req.body.grade;
+  iidx[req.params.number].attack = req.body.attack;
+  iidx[req.params.number].defence = req.body.defence;
+  console.log( iidx );
+  res.redirect('/iidx' );
+});
+
 app.listen(8080, () => console.log("app listening on port 8080!"));
