@@ -22,15 +22,34 @@ app.get("/bluearchive", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('bluearchive', {data: bluearchive} );
 });
+
 app.get("/bluearchive/create", (req, res) => {
   res.redirect('/public/bluearchive_new.html');
 });
+
 app.get("/bluearchive/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = bluearchive[ number ];
   res.render('bluearchive_detail', {id: number, data: detail} );
 });
+
+app.get("/bluearchive/delete_confirm/:number", (req, res) => {
+
+  const number = req.params.number;
+  const detail = bluearchive[ number ];
+  res.render('bluearchive_delete', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/bluearchive/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  bluearchive.splice( req.params.number, 1 );
+  res.redirect('/bluearchive' );
+});
+
 app.post("/bluearchive", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   let id;
@@ -49,4 +68,26 @@ app.post("/bluearchive", (req, res) => {
   console.log( bluearchive );
   res.redirect('/bluearchive' );
 });
+
+// Edit
+app.get("/bluearchive/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = bluearchive[ number ];
+  res.render('bluearchive_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/bluearchive/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  bluearchive[req.params.number].name = req.body.name;
+  bluearchive[req.params.number].school = req.body.school;
+  bluearchive[req.params.number].grade = Number(req.body.grade);
+  bluearchive[req.params.number].attack = req.body.attack;
+  bluearchive[req.params.number].defence = req.body.defence;
+  console.log( bluearchive );
+  res.redirect('/bluearchive' );
+});
+
 app.listen(8080, () => console.log("app listening on port 8080!"));
