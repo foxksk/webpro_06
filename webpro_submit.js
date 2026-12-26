@@ -9,7 +9,7 @@ app.use(express.urlencoded({ extended: true }));
 let bluearchive = [
     {id:1, name:"砂狼シロコ", school:"アビドス高等学校", grade:2, attack:"爆発", defence:"軽装備"}, 
     {id:2, name:"小鳥遊ホシノ", school:"アビドス高等学校", grade:3, attack:"貫通", defence:"重装甲"}, 
-    {id:3, name:"尾刀カンナ", school:"ヴァルキューレ警察学校", grade:3, attack:"貫通", defence:"重装甲"}
+    {id:3, name:"尾刃カンナ", school:"ヴァルキューレ警察学校", grade:3, attack:"貫通", defence:"重装甲"}
 ];
 
 let iidx = [
@@ -21,5 +21,32 @@ let iidx = [
 app.get("/bluearchive", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('bluearchive', {data: bluearchive} );
+});
+app.get("/bluearchive/create", (req, res) => {
+  res.redirect('/public/bluearchive_new.html');
+});
+app.get("/bluearchive/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = bluearchive[ number ];
+  res.render('bluearchive_detail', {id: number, data: detail} );
+});
+app.post("/bluearchive", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  let id;
+  if(bluearchive.length === 0){
+    id = 1;
+  }
+  else{
+    id = bluearchive[bluearchive.length - 1].id + 1;
+  }
+  const name = req.body.name;
+  const school = req.body.school;
+  const grade = Number(req.body.grade);
+  const attack = req.body.attack;
+  const defence = req.body.defence;
+  bluearchive.push( { id: id, name: name, school: school, grade: grade, attack: attack, defence: defence } );
+  console.log( bluearchive );
+  res.redirect('/bluearchive' );
 });
 app.listen(8080, () => console.log("app listening on port 8080!"));
