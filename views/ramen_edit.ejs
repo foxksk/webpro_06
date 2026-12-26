@@ -9,34 +9,25 @@
   <form action="/ramen/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>生徒の名前</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
-      <tr><td>在学する学校</td><td><input type="text" name="school" value="<%= data.school %>"></td></tr>
-      <tr><td>学年</td><td><input type="text" name="grade" value="<%= data.grade %>"></td></tr>
+      <tr><td>店舗名</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>評価値</td><td><input type="number" name="rate" min="0" max="5" step="0.5" value="<%= data.rate %>" required></td></tr>
     </table>
-      <p>攻撃属性：</p>
-        <input type="radio" name="attack" id="attack1" value="爆発" required>
-        <label for="attack1">爆発</label><br>
-        <input type="radio" name="attack" id="attack2" value="貫通">
-        <label for="attack2">貫通</label><br>
-        <input type="radio" name="attack" id="attack3" value="分解">
-        <label for="attack3">分解</label><br>
-        <input type="radio" name="attack" id="attack4" value="神秘">
-        <label for="attack4">神秘</label><br>
-        <input type="radio" name="attack" id="attack5" value="振動">
-        <label for="attack5">振動</label><br>
-        <p>防御属性：</p>
-        <input type="radio" name="defence" id="defence1" value="軽装備" required>
-        <label for="defence1">軽装備</label><br>
-        <input type="radio" name="defence" id="defence2" value="重装甲">
-        <label for="defence2">重装甲</label><br>
-        <input type="radio" name="defence" id="defence3" value="複合装甲">
-        <label for="defence3">複合装甲</label><br>
-        <input type="radio" name="defence" id="defence4" value="特殊装甲">
-        <label for="defence4">特殊装甲</label><br>
-        <input type="radio" name="defence" id="defence5" value="弾力装甲">
-        <label for="defence5">弾力装甲</label><br>
+      <p>自分のおすすめの種類：</p>
+        <input type="radio" name="favorite" id="favorite1" value="醤油" required <% if (data.favorite === "醤油") { %>checked<% } %>>
+        <label for="favorite1">醤油</label><br>
+        <input type="radio" name="favorite" id="favorite2" value="味噌" <% if (data.favorite === "味噌") { %>checked<% } %>>
+        <label for="favorite2">味噌</label><br>
+        <input type="radio" name="favorite" id="favorite3" value="塩" <% if (data.favorite === "塩") { %>checked<% } %>>
+        <label for="favorite3">塩</label><br>
+        <input type="radio" name="favorite" id="favorite4" value="豚骨" <% if (data.favorite === "豚骨") { %>checked<% } %>>
+        <label for="favorite4">豚骨</label><br>
+        <input type="radio" name="favorite" id="favorite5" value="その他" <% if (data.favorite === "その他") { %>checked<% } %>>
+        <label for="favorite5">その他</label><br>
+    <table>
+      <tr><td>住所</td><td><input type="text" name="address" value="<%= data.address %>"></td></tr>
+    </table>
     <input type="submit" value="登録">
   </form>
-  <a href="/ramen/">生徒一覧に戻る</a>
+  <a href="/ramen/">一覧に戻る</a>
 </body>
 </html>

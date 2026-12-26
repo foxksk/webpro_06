@@ -171,4 +171,74 @@ app.post("/iidx/update/:number", (req, res) => {
   res.redirect('/iidx' );
 });
 
+app.get("/ramen", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('ramen', {data: ramen} );
+});
+
+app.get("/ramen/create", (req, res) => {
+  res.redirect('/public/ramen_new.html');
+});
+
+app.get("/ramen/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = ramen[ number ];
+  res.render('ramen_detail', {id: number, data: detail} );
+});
+
+app.get("/ramen/delete_confirm/:number", (req, res) => {
+
+  const number = req.params.number;
+  const detail = ramen[ number ];
+  res.render('ramen_delete', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/ramen/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  ramen.splice( req.params.number, 1 );
+  res.redirect('/ramen' );
+});
+
+app.post("/ramen", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  let id;
+  if(ramen.length === 0){
+    id = 1;
+  }
+  else{
+    id = ramen[ramen.length - 1].id + 1;
+  }
+  const name = req.body.name;
+  const rate = Number(req.body.rate);
+  const favorite = req.body.favorite;
+  const address = req.body.address;
+  ramen.push( { id: id, name: name, rate: rate, favorite: favorite, address: address} );
+  console.log( ramen );
+  res.redirect('/ramen' );
+});
+
+// Edit
+app.get("/ramen/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = ramen[ number ];
+  res.render('ramen_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/ramen/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  ramen[req.params.number].name = req.body.name;
+  ramen[req.params.number].rate = Number(req.body.rate);
+  ramen[req.params.number].favorite = req.body.favorite;
+  ramen[req.params.number].address = req.body.address;
+  console.log( ramen );
+  res.redirect('/ramen' );
+  });
+
 app.listen(8080, () => console.log("app listening on port 8080!"));

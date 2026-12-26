@@ -8,12 +8,11 @@
     <h2><%= data.name%>の詳細</h2>
     <table>
         <tr><th>項目</th><th>データ</th></tr>
-        <tr><td>生徒ID</td><td><%= data.id%></td></tr>
-        <tr><td>生徒の名前</td><td><%= data.name%></td></tr>
-        <tr><td>在学する学校</td><td><%= data.school%></td></tr>
-        <tr><td>学年</td><td><%= data.grade%></td></tr>
-        <tr><td>攻撃属性</td><td><%= data.attack%></td></tr>
-        <tr><td>防御属性</td><td><%= data.defence%></td></tr>
+        <tr><td>店舗ID</td><td><%= data.id%></td></tr>
+        <tr><td>店舗名</td><td><%= data.name%></td></tr>
+        <tr><td>評価値</td><td><%= data.rate%></td></tr>
+        <tr><td>自分のおすすめの種類</td><td><%= data.favorite%></td></tr>
+        <tr><td>住所</td><td><%= data.address%></td></tr>
     </table>
     <a href="/ramen/edit/<%= id %>">編集</a>
     <a href="/ramen/delete_confirm/<%= id %>">削除</a>
