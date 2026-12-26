@@ -14,26 +14,26 @@
       <tr><td>学年</td><td><input type="text" name="grade" value="<%= data.grade %>"></td></tr>
     </table>
       <p>攻撃属性：</p>
-        <input type="radio" name="attack" id="attack1" value="爆発" required>
+        <input type="radio" name="attack" id="attack1" value="爆発" required <% if (data.attack === "爆発") { %>checked<% } %>>
         <label for="attack1">爆発</label><br>
-        <input type="radio" name="attack" id="attack2" value="貫通">
+        <input type="radio" name="attack" id="attack2" value="貫通" <% if (data.attack === "貫通") { %>checked<% } %>>
         <label for="attack2">貫通</label><br>
-        <input type="radio" name="attack" id="attack3" value="分解">
+        <input type="radio" name="attack" id="attack3" value="分解" <% if (data.attack === "分解") { %>checked<% } %>>
         <label for="attack3">分解</label><br>
-        <input type="radio" name="attack" id="attack4" value="神秘">
+        <input type="radio" name="attack" id="attack4" value="神秘" <% if (data.attack === "神秘") { %>checked<% } %>>
         <label for="attack4">神秘</label><br>
-        <input type="radio" name="attack" id="attack5" value="振動">
+        <input type="radio" name="attack" id="attack5" value="振動" <% if (data.attack === "振動") { %>checked<% } %>>
         <label for="attack5">振動</label><br>
         <p>防御属性：</p>
-        <input type="radio" name="defence" id="defence1" value="軽装備" required>
+        <input type="radio" name="defence" id="defence1" value="軽装備" required <% if (data.defence === "軽装備") { %>checked<% } %>>
         <label for="defence1">軽装備</label><br>
-        <input type="radio" name="defence" id="defence2" value="重装甲">
+        <input type="radio" name="defence" id="defence2" value="重装甲" <% if (data.defence === "重装甲") { %>checked<% } %>>
         <label for="defence2">重装甲</label><br>
-        <input type="radio" name="defence" id="defence3" value="複合装甲">
+        <input type="radio" name="defence" id="defence3" value="複合装甲" <% if (data.defence === "複合装甲") { %>checked<% } %>>
         <label for="defence3">複合装甲</label><br>
-        <input type="radio" name="defence" id="defence4" value="特殊装甲">
+        <input type="radio" name="defence" id="defence4" value="特殊装甲" <% if (data.defence === "特殊装甲") { %>checked<% } %>>
         <label for="defence4">特殊装甲</label><br>
-        <input type="radio" name="defence" id="defence5" value="弾力装甲">
+        <input type="radio" name="defence" id="defence5" value="弾力装甲" <% if (data.defence === "弾力装甲") { %>checked<% } %>>
         <label for="defence5">弾力装甲</label><br>
     <input type="submit" value="登録">
   </form>
