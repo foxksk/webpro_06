@@ -15,6 +15,11 @@ let bluearchive = [
 let iidx = [
     {id:1, song:"The Limbo", difficulty:"LEGGENDARIA", radar1st:"PEAK", radar2nd:"CHORD", notes:2190, maxbpm:200, minbpm:200}, 
     {id:2, song:"冥", difficulty:"ANOTHER", radar1st:"SOF-LAN", radar2nd:"PEAK", notes:2000, maxbpm:200, minbpm:66}, 
+    {id:3, song:"ICARUS", difficulty:"LEGGENDARIA", radar1st:"SOF-LAN", radar2nd:"PEAK", notes:2000, maxbpm:251, minbpm:126}
+];
+
+let ramen = [
+    {id:1, name:"横浜家系ラーメン 吟家 旭店", rate:4.5, favorite:"醤油", address:"千葉県旭市ニ5886-10"}
 ];
 
 
